@@ -1,0 +1,10 @@
+# dsh-tarot-astrology — the bundle patch named by package.json `dsh.bundle.patch`.
+#
+# One row, one plugin: this package's zero-dependency Host half (index.js).
+# `name` is the module specifier resolved from the profile that installs this
+# package, so it must equal package.json `name` (or a subpath exported by it).
+# `id` is the Loader entry id; it is the handle that a profile override would
+# use (`- id: tarot-astrology-skill` + `disabled: true`) to turn the row off.
+- insert:
+    - id: tarot-astrology-skill
+      name: dsh-tarot-astrology

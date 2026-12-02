@@ -1,0 +1,26 @@
+# tarot session state (generated at runtime, machine-local)
+.tarot_state.json
+
+# generated charts — birth data is personal, keep the output local
+chart.json
+*.chart.json
+chart.png
+*.wheel.png
+
+# python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# optional ephemeris packages installed by install-deps.*
+.deps/
+
+# editors / os
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+tests/.scratch/
+
+.privacy-markers.txt

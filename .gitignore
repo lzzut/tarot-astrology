@@ -1,0 +1,29 @@
+# python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.deps/
+
+# generated: birth data and drawn cards stay local
+.tarot_state.json
+tarot_state.json
+chart.json
+*.chart.json
+chart.png
+*.wheel.png
+.t*.png
+.t*.json
+
+# secrets / machine-local
+.privacy-markers.txt
+.npmrc
+
+# node
+node_modules/
+
+# editors / os
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

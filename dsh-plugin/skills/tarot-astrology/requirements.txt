@@ -1,0 +1,10 @@
+# Optional. Everything runs on plain Python; these only sharpen the numbers.
+#
+#   pip install -r requirements.txt
+#
+# pymeeus  VSOP87 planets + ELP-MPP02 Moon, about one arcsecond.
+pymeeus>=0.5.12
+
+# pyswisseph  Swiss Ephemeris, milliarcsecond. Not installed by default: there is
+# no prebuilt wheel for Python 3.14 yet, so it needs Python <= 3.13 (or a compiler).
+# pyswisseph>=2.10.3

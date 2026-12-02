@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" role="img" aria-label="Tarot and astrology">
+  <rect width="1024" height="1024" rx="232" fill="#111a2e"/>
+  <circle cx="512" cy="512" r="312" fill="none" stroke="#b9a7ff" stroke-width="44"/>
+  <path d="M512 232 L572 412 L760 412 L608 522 L662 706 L512 600 L362 706 L416 522 L264 412 L452 412 Z" fill="#b9a7ff"/>
+  <circle cx="512" cy="512" r="44" fill="#111a2e"/>
+</svg>

@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "塔罗与本命盘技能",
+    "description": "装一个本地技能 tarot-astrology：78 张塔罗牌洗牌取牌，本命盘按出生日期、时间、地点计算。脚本用 Python 标准库离线运行，机器上要有 Python 3.8+，出图另需 Pillow。无界面，不联网。",
+    "detail": "docs/DETAIL.md"
+  }
+}

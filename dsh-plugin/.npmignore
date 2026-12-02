@@ -1,0 +1,11 @@
+# dev-only files, kept out of the published tarball
+sync-skill.ps1
+README-PKG.md
+
+# runtime junk
+**/.deps/
+**/__pycache__/
+**/*.pyc
+**/.tarot_state.json
+**/chart.json
+**/*.wheel.png

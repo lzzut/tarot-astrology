@@ -11,6 +11,19 @@
 
 需要 Python 3.8 以上。不装任何第三方包也能跑；想更准可以再装 `pymeeus`，`tarot-astrology/install-deps.*` 会把它装到本地 `.deps/` 里（Windows 直接双击 `install-deps.cmd`）。
 
+## 插件市场索引
+
+根目录的 `index.json` 是 DSH 插件市场读的那份索引。在 DSH 设置里把它加进市场的索引列表：
+
+```
+https://raw.githubusercontent.com/lzzut/tarot-astrology/main/index.json
+```
+
+索引指向的是一个具体 commit，所以装到的是发布那一刻的内容，之后的改动不会悄悄跟过去。
+
+改完 `dsh-plugin/` 想发新版：先提交并推送，再双击 `make-index.cmd`（或跑 `make-index.ps1`），它会把你当前最新的 commit 和新的时间戳写进 `index.json`，然后再提交一次、推一次。
+
+
 ## 里面有什么
 
 - `tarot-astrology/` — 技能本体。`SKILL.md` 是给助手看的说明，`README.md` 是给人看的；`references/` 里是 78 张牌意和 14 种牌阵，`scripts/` 是抽牌、星盘、出图三个脚本，`tests/` 是一套端到端自测（98 项）。

@@ -1,0 +1,64 @@
+{
+  "format": 1,
+  "title": {
+    "en": "Tarot & Natal Chart",
+    "zh": "塔罗与本命盘"
+  },
+  "description": {
+    "en": "A 78-card tarot draw and a natal-chart calculator, kept local: no UI, no network, no account.",
+    "zh": "塔罗抽牌与本命盘计算，都在本机跑：没有界面，不联网，不需要账号。"
+  },
+  "metadata": {
+    "categories": {
+      "divination": {
+        "title": {
+          "en": "Divination",
+          "zh": "占卜"
+        }
+      }
+    }
+  },
+  "plugins": [
+    {
+      "name": "dsh-tarot-astrology",
+      "title": {
+        "en": "Tarot & Natal Chart",
+        "zh": "塔罗与本命盘"
+      },
+      "description": {
+        "en": "Draw tarot spreads and calculate a natal chart in the conversation. The cards and the astronomy run on your machine.",
+        "zh": "在对话里抽塔罗、排星盘。牌和星历都在你自己的机器上跑。"
+      },
+      "icon": "https://raw.githubusercontent.com/lzzut/tarot-astrology/main/dsh-plugin/icon.svg",
+      "author": "lzzut",
+      "homepage": "https://github.com/lzzut/tarot-astrology",
+      "repository": {
+        "url": "https://github.com/lzzut/tarot-astrology",
+        "directory": "dsh-plugin"
+      },
+      "metadata": {
+        "category": "divination",
+        "keywords": [
+          "tarot",
+          "astrology",
+          "natal-chart",
+          "divination",
+          "agent-skill"
+        ]
+      },
+      "versions": [
+        {
+          "version": "0.1.0",
+          "publishTimestamp": 1796218800,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/lzzut/tarot-astrology",
+            "commit": "7a551fc9e1b6330315da130ad3c9d04690585529",
+            "path": "dsh-plugin"
+          },
+          "engines": {}
+        }
+      ]
+    }
+  ]
+}

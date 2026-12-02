@@ -19,9 +19,9 @@
 https://raw.githubusercontent.com/lzzut/tarot-astrology/main/index.json
 ```
 
-索引指向的是一个具体 commit，所以装到的是发布那一刻的内容，之后的改动不会悄悄跟过去。
+索引指向 npm 上的 `dsh-tarot-astrology@0.1.0`，装的时候直接从 registry 下载，跟仓库的 commit 没关系。
 
-改完 `dsh-plugin/` 想发新版：先提交并推送，再双击 `make-index.cmd`（或跑 `make-index.ps1`），它会把你当前最新的 commit 和新的时间戳写进 `index.json`，然后再提交一次、推一次。
+发新版的顺序：改完 `dsh-plugin/` → 提交推送 → 在 `dsh-plugin/` 里 `npm publish` → 双击 `make-index.cmd` 把新版本号和时间戳写进 `index.json` → 再提交一次、推一次。
 
 
 ## 里面有什么

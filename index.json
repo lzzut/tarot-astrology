@@ -49,12 +49,9 @@
       "versions": [
         {
           "version": "0.1.0",
-          "publishTimestamp": 1796220544,
+          "publishTimestamp": 1796224147,
           "source": {
-            "type": "git",
-            "url": "https://github.com/lzzut/tarot-astrology",
-            "commit": "e965f4e29232bd0d6b348386ddd8c9bd2667a529",
-            "path": "dsh-plugin"
+            "type": "npm"
           },
           "engines": {}
         }

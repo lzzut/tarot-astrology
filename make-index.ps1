@@ -1,23 +1,25 @@
 <#
 .SYNOPSIS
-    Point index.json at the current commit.
+    Refresh index.json after a release.
 
 .DESCRIPTION
-    The market index is a plain JSON file that names one version of dsh-plugin/
-    and the exact commit that version lives at. Only two fields move: the commit
-    and the publish timestamp. This script rewrites those two in place.
+    The market index is a plain JSON file that names exactly one version of the
+    plugin and when it was published. This script rewrites those fields in place:
 
-    Run it after a push that changed dsh-plugin/, then commit and push index.json.
-    The commit recorded is HEAD at the time you run it, so the index commit ends
-    up a child of the commit it points at. That is deliberate - a commit cannot
-    name itself.
+      - "version"          read from dsh-plugin/package.json, then written into
+                           every version entry in index.json
+      - "publishTimestamp"  current time in Unix seconds, unless -Timestamp
+      - "commit"           only for a git source; the npm source does not use it
+
+    Run it after publishing, then commit and push index.json.
 
 .EXAMPLE
     .\make-index.ps1
-    .\make-index.ps1 -Commit 7a551fc9e1b6330315da130ad3c9d04690585529
+    .\make-index.ps1 -Version 0.1.1
 #>
 [CmdletBinding()]
 param(
+    [string]$Version,
     [string]$Commit,
     [long]$Timestamp
 )
@@ -30,24 +32,45 @@ if (-not (Test-Path -LiteralPath $path)) {
     throw 'index.json is missing. Restore it first: git checkout -- index.json'
 }
 
-if (-not $Commit) { $Commit = (git rev-parse HEAD).Trim() }
-if ($Commit -notmatch '^[0-9a-f]{40}$') {
-    throw "commit must be 40 lowercase hex digits, got '$Commit'"
+if (-not $Version) {
+    $manifest = Join-Path $PSScriptRoot 'dsh-plugin/package.json'
+    if (-not (Test-Path -LiteralPath $manifest)) { throw 'dsh-plugin/package.json is missing' }
+    $raw = [IO.File]::ReadAllText($manifest, [Text.Encoding]::UTF8)
+    $m = [regex]::Match($raw, '"version"\s*:\s*"([^"]+)"')
+    if (-not $m.Success) { throw 'no "version" field in dsh-plugin/package.json' }
+    $Version = $m.Groups[1].Value
+}
+if ($Version -notmatch '^\d+\.\d+\.\d+(-[0-9A-Za-z.-]+)?$') {
+    throw "version must be semver, got '$Version'"
 }
 if (-not $Timestamp) { $Timestamp = [DateTimeOffset]::UtcNow.ToUnixTimeSeconds() }
 
 $json = [IO.File]::ReadAllText($path, [Text.Encoding]::UTF8)
 
-$commitPattern = '"commit":\s*"[0-9a-f]{40}"'
-if ([regex]::Matches($json, $commitPattern).Count -ne 1) {
-    throw 'expected exactly one "commit" field in index.json'
+$mode = 'npm'
+if ($json -match '"type"\s*:\s*"git"') { $mode = 'git' }
+
+if ($mode -eq 'git') {
+    if (-not $Commit) { $Commit = (git rev-parse HEAD).Trim() }
+    if ($Commit -notmatch '^[0-9a-f]{40}$') {
+        throw "commit must be 40 lowercase hex digits, got '$Commit'"
+    }
+    if ([regex]::Matches($json, '"commit":\s*"[0-9a-f]{40}"').Count -ne 1) {
+        throw 'expected exactly one "commit" field in index.json'
+    }
+    $json = [regex]::Replace($json, '("commit":\s*")[0-9a-f]{40}(")', {
+        param($m) $m.Groups[1].Value + $Commit + $m.Groups[2].Value
+    })
 }
-$json = [regex]::Replace($json, '("commit":\s*")[0-9a-f]{40}(")', {
-    param($m) $m.Groups[1].Value + $Commit + $m.Groups[2].Value
+
+if ([regex]::Matches($json, '"version":\s*"[^"]+"').Count -ne 1) {
+    throw 'expected exactly one "version" field in index.json'
+}
+$json = [regex]::Replace($json, '("version":\s*")[^"]+(")', {
+    param($m) $m.Groups[1].Value + $Version + $m.Groups[2].Value
 })
 
-$stampPattern = '"publishTimestamp":\s*\d+'
-if ([regex]::Matches($json, $stampPattern).Count -ne 1) {
+if ([regex]::Matches($json, '"publishTimestamp":\s*\d+').Count -ne 1) {
     throw 'expected exactly one "publishTimestamp" field in index.json'
 }
 $json = [regex]::Replace($json, '("publishTimestamp":\s*)\d+', {
@@ -56,5 +79,5 @@ $json = [regex]::Replace($json, '("publishTimestamp":\s*)\d+', {
 
 [IO.File]::WriteAllText($path, $json, (New-Object Text.UTF8Encoding($false)))
 
-Write-Host "index.json -> $($Commit.Substring(0, 7))"
-Write-Host 'next: git add index.json; git commit -m "market: point the index at this commit"; git push'
+Write-Host "index.json -> $Version ($mode source)"
+Write-Host 'next: git add index.json; git commit -m "market: point the index at this release"; git push'

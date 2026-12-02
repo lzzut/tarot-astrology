@@ -5,8 +5,8 @@
     "zh": "塔罗与本命盘"
   },
   "description": {
-    "en": "A 78-card tarot draw and a natal-chart calculator, kept local: no UI, no network, no account.",
-    "zh": "塔罗抽牌与本命盘计算，都在本机跑：没有界面，不联网，不需要账号。"
+    "en": "A 78-card tarot draw and a natal-chart calculator that run on the machine: no UI, no account, birth data never uploaded.",
+    "zh": "塔罗抽牌与本命盘计算，都在本机跑：没有界面，不需要账号，出生数据不上传。"
   },
   "metadata": {
     "categories": {

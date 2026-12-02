@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Tarot & natal chart skill",
-    "description": "Adds the local tarot-astrology skill: a 78-card tarot draw and a natal-chart calculator that run offline as Python scripts. Needs Python 3.8+ on the machine; the wheel image also needs Pillow. No UI and no network access.",
+    "description": "Adds the local tarot-astrology skill: a 78-card tarot draw and a natal-chart calculator that run as local Python scripts — no third-party API, no account, nothing uploaded. Needs Python 3.8+ on the machine; the wheel image also needs Pillow. No UI.",
     "detail": "docs/DETAIL.md"
   }
 }

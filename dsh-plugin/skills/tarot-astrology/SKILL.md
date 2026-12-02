@@ -203,7 +203,7 @@ python scripts/wheel.py chart.json chart.png      # 要 Pillow，默认 1500×15
 下文命令里的 `scripts/...` 都可以换成 `<base>/scripts/...`；在仓库目录里直接跑就用相对路径。
 `.tarot_state.json` 建议写在工作目录，不要写进技能目录。
 
-`tarot.py` 和 `chart.py` 只用标准库（Python 3.8 以上），不联网、不装依赖。
+`tarot.py` 和 `chart.py` 只用标准库（Python 3.8 以上），不调任何外部接口、不装依赖。
 `wheel.py` 是唯一的例外，要 Pillow。没装也能算盘和解读，只是不出图。
 
 ## 不能跑代码的环境

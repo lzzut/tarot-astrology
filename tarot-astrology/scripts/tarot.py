@@ -3,7 +3,7 @@
 """
 tarot.py — a transparent 78-card tarot dealing engine.
 
-Stdlib only. Python 3.8+. No network, no third-party packages.
+Stdlib only. Python 3.8+. Makes no network calls, uses no third-party packages.
 
 Ritual (fixed for every session, never changed mid-reading):
   1. SHUFFLE   riffle shuffle x7  (two halves, cards interleave)

@@ -3,7 +3,7 @@
 """
 chart.py — birth chart (natal chart) calculator.
 
-Stdlib only, no network, no third-party packages. Python 3.8+.
+Stdlib only, makes no network calls, no third-party packages. Python 3.8+.
 Geocentric tropical positions, Porphyry houses, major aspects.
 
     python chart.py --date 2000-06-15 --time 09:15 --utc-offset 0 \

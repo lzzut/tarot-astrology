@@ -1,6 +1,6 @@
 # dsh-tarot-astrology
 
-DeepSeek Harness 的插件包，装好之后技能目录里多一个 `tarot-astrology`。技能内容随包带上，脚本在本机跑，不联网。
+DeepSeek Harness 的插件包，装好之后技能目录里多一个 `tarot-astrology`。技能内容随包带上，脚本在本机跑，不调任何外部接口。
 
 ## 包里有什么
 

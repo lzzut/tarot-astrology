@@ -1,9 +1,18 @@
 {
   "name": "dsh-tarot-astrology",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Adds the local tarot-astrology Agent Skill to DeepSeek Harness: a 78-card tarot draw and a natal-chart calculator in Python. Needs Python 3.8+; all computation is local, with no third-party API and no account.",
   "author": "",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lzzut/tarot-astrology.git",
+    "directory": "dsh-plugin"
+  },
+  "homepage": "https://github.com/lzzut/tarot-astrology#readme",
+  "bugs": {
+    "url": "https://github.com/lzzut/tarot-astrology/issues"
+  },
   "type": "module",
   "main": "index.js",
   "exports": {

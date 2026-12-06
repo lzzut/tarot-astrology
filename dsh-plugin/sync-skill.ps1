@@ -19,6 +19,7 @@ Write-Host "  ->  $dst"
 
 $items = @(
     'SKILL.md',
+    'README.md',
     'LICENSE',
     'requirements.txt',
     'install-deps.cmd',

@@ -19,7 +19,7 @@
 https://raw.githubusercontent.com/lzzut/tarot-astrology/main/index.json
 ```
 
-索引指向 npm 上的 `dsh-tarot-astrology@0.1.0`，装的时候直接从 registry 下载，跟仓库的 commit 没关系。
+索引指向 npm 上的 `dsh-tarot-astrology`，装的时候直接从 registry 下载最新版，跟仓库的 commit 没关系。
 
 发新版的顺序：改完 `dsh-plugin/` → 提交推送 → 在 `dsh-plugin/` 里 `npm publish` → 双击 `make-index.cmd` 把新版本号和时间戳写进 `index.json` → 再提交一次、推一次。
 
